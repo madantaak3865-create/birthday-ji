@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Shona ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      color: white;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+    .btn {
+      padding: 12px 25px;
+      background: #ff5fa2;
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 0 20px rgba(255,95,162,0.6);
+    }
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: pink;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 700px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<section id="page1">
+  <h1>For My Beautiful Shona ❤️</h1>
+  <h2>Ek chhoti si duniya jo sirf tumhare naam hai…</h2>
+  <button class="btn" onclick="nextPage('page2')">Aage Dekho 💖</button>
+</section>
+
+<section id="page2" style="display:none">
+  <div class="card">
+    <h2>Shona ke Naam ❤️</h2>
+    <p>
+      Jab se tum meri zindagi mein aayi ho,
+      sab kuch badal sa gaya hai.
+      Tumhari hasi meri taqat ban gayi,
+      aur tumhari aankhein meri duniya.
+    </p>
+    <p>
+      Main perfect nahi hoon,
+      lekin tumhe khush rakhne ki koshish
+      har din poori jaan se karta hoon.
+    </p>
+    <button class="btn" onclick="nextPage('page3')">Aur Suno 🥹</button>
+  </div>
+</section>
+
+<section id="page3" style="display:none">
+  <div class="card">
+    <h2>Tumhari Family Ke Liye 🙏</h2>
+    <p>
+      Aap sab ne mujhe apni beti ka hissa banaya,
+      iske liye dil se shukriya.
+    </p>
+    <p>
+      Main wada karta hoon,
+      Shona ko hamesha izzat, pyaar aur suraksha dunga.
+      Uski muskaan meri zimmedari hai.
+    </p>
+    <button class="btn" onclick="nextPage('page4')">Aakhri Baat ❤️</button>
+  </div>
+</section>
+
+<section id="page4" style="display:none">
+  <div class="card">
+    <h1>Shona, Kya Tum Meri Zindagi Banogi? 💍</h1>
+    <p>
+      Main tumhare saath har subah,
+      har mushkil,
+      har khushi jeena chahta hoon.
+    </p>
+    <h2>Hamesha ke liye…</h2>
+    <button class="btn" onclick="yesClicked()">YES ❤️</button>
+  </div>
+</section>
+
+<audio id="bgm" autoplay loop>
+  <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function nextPage(id) {
+    document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function yesClicked() {
+    alert('I Love You Shona ❤️ Tumne meri duniya complete kar di!');
+  }
+
+  // Falling hearts
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = 3 + Math.random() * 2 + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+</script>
+
+</body>
+</html>
